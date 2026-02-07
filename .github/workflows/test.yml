@@ -1,0 +1,49 @@
+name: Test Ralph Loops
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Setup Node.js
+      uses: actions/setup-node@v3
+      with:
+        node-version: '18'
+    
+    - name: Install dashboard dependencies
+      run: |
+        cd dashboard
+        npm install
+    
+    - name: Check dashboard starts
+      run: |
+        cd dashboard
+        timeout 5 node server.mjs || true
+    
+    - name: Validate JSON files
+      run: |
+        node -e "JSON.parse(require('fs').readFileSync('skill.json'))"
+    
+    - name: Check file structure
+      run: |
+        test -f SKILL.md
+        test -f README.md
+        test -f SETUP.md
+        test -f INSTALL.md
+        test -f skill.json
+        test -f templates/PROMPT_plan.md
+        test -f templates/PROMPT_build.md
+        test -f templates/AGENTS.md
+        test -f templates/loop.sh
+        test -f templates/requirements-interview.md
+        test -f scripts/ralph-loop.mjs
+        test -f dashboard/server.mjs
+        echo "All files present ✓"

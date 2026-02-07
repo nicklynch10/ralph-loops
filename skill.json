@@ -1,0 +1,55 @@
+{
+  "name": "ralph-loops",
+  "version": "1.0.0",
+  "description": "Autonomous AI agent loops for iterative development with Kimi Code CLI. Based on Geoffrey Huntley's Ralph Wiggum technique.",
+  "author": "@nicklynch10",
+  "license": "MIT",
+  "entry": "SKILL.md",
+  "templates": [
+    "templates/PROMPT_plan.md",
+    "templates/PROMPT_build.md",
+    "templates/AGENTS.md",
+    "templates/loop.sh",
+    "templates/requirements-interview.md"
+  ],
+  "scripts": [
+    "scripts/ralph-loop.mjs"
+  ],
+  "dashboard": {
+    "entry": "dashboard/server.mjs",
+    "port": 3939
+  },
+  "triggers": [
+    {
+      "phrase": "Interview me about",
+      "action": "start_phase_1",
+      "description": "Start Phase 1: Requirements Interview"
+    },
+    {
+      "phrase": "Start planning",
+      "action": "start_phase_2",
+      "description": "Start Phase 2: Planning (requires specs)"
+    },
+    {
+      "phrase": "Start building",
+      "action": "start_phase_3",
+      "description": "Start Phase 3: Building (requires plan)"
+    },
+    {
+      "phrase": "Ralph loop",
+      "action": "clarify_phase",
+      "description": "Ask which phase to run"
+    }
+  ],
+  "requirements": [
+    "Node.js v18+",
+    "Kimi Code CLI (pip install kimi-cli)",
+    "Git",
+    "Moonshot API key"
+  ],
+  "documentation": {
+    "setup": "SETUP.md",
+    "usage": "SKILL.md",
+    "openclaw": "OPENCLAW_USAGE.md"
+  }
+}
